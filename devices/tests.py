@@ -124,3 +124,77 @@ class DeviceReadingsTests(APITestCase):
             response.status_code,
             status.HTTP_400_BAD_REQUEST
         )
+    @patch("devices.views.read_sensor_data")
+    def test_get_readings_default_period(self, mock_read):
+
+        mock_read.return_value = []
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK
+        )
+
+        self.assertEqual(response.data["count"], 0)
+
+        mock_read.assert_called_once_with(
+            device_id=self.device.pk,
+            start="-30d"
+        )
+
+    @patch("devices.views.write_sensor_data")
+    def test_influx_write_error(self, mock_write):
+
+        mock_write.side_effect = Exception(
+            "InfluxDB unavailable"
+        )
+
+        response = self.client.post(
+            self.url,
+            {
+                "value": 24.5,
+                "unit": "°C"
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_503_SERVICE_UNAVAILABLE
+        )
+
+        mock_write.assert_called_once()
+
+    @patch("devices.views.read_sensor_data")
+    def test_influx_read_error(self, mock_read):
+
+        mock_read.side_effect = Exception(
+            "InfluxDB unavailable"
+        )
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_503_SERVICE_UNAVAILABLE
+        )
+
+        mock_read.assert_called_once()
+
+    @patch("devices.views.read_sensor_data")
+    def test_readings_for_nonexistent_device(self, mock_read):
+
+        url = reverse(
+            "device-readings",
+            kwargs={"pk": 999999}
+        )
+
+        response = self.client.get(url)
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_404_NOT_FOUND
+        )
+
+        mock_read.assert_not_called()
