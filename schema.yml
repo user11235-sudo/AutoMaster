@@ -1,0 +1,3141 @@
+openapi: 3.0.3
+info:
+  title: AutoMaster API
+  version: 1.0.0
+  description: API системы автоматизации автомобильной мастерской с поддержкой устройств
+    и мониторинга показаний датчиков.
+paths:
+  /api/clients/:
+    get:
+      operationId: clients_list
+      tags:
+      - clients
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Client'
+          description: ''
+    post:
+      operationId: clients_create
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Client'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Client'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Client'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Client'
+          description: ''
+  /api/clients/{id}/:
+    get:
+      operationId: clients_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Клиент.
+        required: true
+      tags:
+      - clients
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Client'
+          description: ''
+    put:
+      operationId: clients_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Клиент.
+        required: true
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Client'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Client'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Client'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Client'
+          description: ''
+    patch:
+      operationId: clients_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Клиент.
+        required: true
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedClient'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedClient'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedClient'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Client'
+          description: ''
+    delete:
+      operationId: clients_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Клиент.
+        required: true
+      tags:
+      - clients
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/devices/:
+    get:
+      operationId: devices_list
+      tags:
+      - devices
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Device'
+          description: ''
+    post:
+      operationId: devices_create
+      tags:
+      - devices
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Device'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Device'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Device'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+          description: ''
+  /api/devices/{id}/:
+    get:
+      operationId: devices_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this device.
+        required: true
+      tags:
+      - devices
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+          description: ''
+    put:
+      operationId: devices_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this device.
+        required: true
+      tags:
+      - devices
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Device'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Device'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Device'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+          description: ''
+    patch:
+      operationId: devices_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this device.
+        required: true
+      tags:
+      - devices
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDevice'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDevice'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDevice'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+          description: ''
+    delete:
+      operationId: devices_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this device.
+        required: true
+      tags:
+      - devices
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/devices/{id}/readings/:
+    get:
+      operationId: devices_readings_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this device.
+        required: true
+      tags:
+      - devices
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+          description: ''
+    post:
+      operationId: devices_readings_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this device.
+        required: true
+      tags:
+      - devices
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Device'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Device'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Device'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+          description: ''
+  /api/employees/:
+    get:
+      operationId: employees_list
+      tags:
+      - employees
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Employee'
+          description: ''
+    post:
+      operationId: employees_create
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Employee'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Employee'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Employee'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+          description: ''
+  /api/employees/{id}/:
+    get:
+      operationId: employees_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Сотрудник.
+        required: true
+      tags:
+      - employees
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+          description: ''
+    put:
+      operationId: employees_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Сотрудник.
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Employee'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Employee'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Employee'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+          description: ''
+    patch:
+      operationId: employees_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Сотрудник.
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployee'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployee'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployee'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+          description: ''
+    delete:
+      operationId: employees_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Сотрудник.
+        required: true
+      tags:
+      - employees
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/payments/:
+    get:
+      operationId: payments_list
+      tags:
+      - payments
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Payment'
+          description: ''
+    post:
+      operationId: payments_create
+      tags:
+      - payments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Payment'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Payment'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Payment'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+          description: ''
+  /api/payments/{id}/:
+    get:
+      operationId: payments_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Платёж.
+        required: true
+      tags:
+      - payments
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+          description: ''
+    put:
+      operationId: payments_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Платёж.
+        required: true
+      tags:
+      - payments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Payment'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Payment'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Payment'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+          description: ''
+    patch:
+      operationId: payments_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Платёж.
+        required: true
+      tags:
+      - payments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPayment'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPayment'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPayment'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+          description: ''
+    delete:
+      operationId: payments_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Платёж.
+        required: true
+      tags:
+      - payments
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/purchase-request-items/:
+    get:
+      operationId: purchase_request_items_list
+      tags:
+      - purchase-request-items
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PurchaseRequestItem'
+          description: ''
+    post:
+      operationId: purchase_request_items_create
+      tags:
+      - purchase-request-items
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PurchaseRequestItem'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PurchaseRequestItem'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PurchaseRequestItem'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseRequestItem'
+          description: ''
+  /api/purchase-request-items/{id}/:
+    get:
+      operationId: purchase_request_items_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Позиция заявки.
+        required: true
+      tags:
+      - purchase-request-items
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseRequestItem'
+          description: ''
+    put:
+      operationId: purchase_request_items_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Позиция заявки.
+        required: true
+      tags:
+      - purchase-request-items
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PurchaseRequestItem'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PurchaseRequestItem'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PurchaseRequestItem'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseRequestItem'
+          description: ''
+    patch:
+      operationId: purchase_request_items_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Позиция заявки.
+        required: true
+      tags:
+      - purchase-request-items
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPurchaseRequestItem'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPurchaseRequestItem'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPurchaseRequestItem'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseRequestItem'
+          description: ''
+    delete:
+      operationId: purchase_request_items_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Позиция заявки.
+        required: true
+      tags:
+      - purchase-request-items
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/purchase-requests/:
+    get:
+      operationId: purchase_requests_list
+      tags:
+      - purchase-requests
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PurchaseRequest'
+          description: ''
+    post:
+      operationId: purchase_requests_create
+      tags:
+      - purchase-requests
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PurchaseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PurchaseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PurchaseRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseRequest'
+          description: ''
+  /api/purchase-requests/{id}/:
+    get:
+      operationId: purchase_requests_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Заявка на закупку.
+        required: true
+      tags:
+      - purchase-requests
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseRequest'
+          description: ''
+    put:
+      operationId: purchase_requests_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Заявка на закупку.
+        required: true
+      tags:
+      - purchase-requests
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PurchaseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PurchaseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PurchaseRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseRequest'
+          description: ''
+    patch:
+      operationId: purchase_requests_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Заявка на закупку.
+        required: true
+      tags:
+      - purchase-requests
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPurchaseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPurchaseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPurchaseRequest'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseRequest'
+          description: ''
+    delete:
+      operationId: purchase_requests_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Заявка на закупку.
+        required: true
+      tags:
+      - purchase-requests
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/repair-bays/:
+    get:
+      operationId: repair_bays_list
+      tags:
+      - repair-bays
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RepairBay'
+          description: ''
+    post:
+      operationId: repair_bays_create
+      tags:
+      - repair-bays
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RepairBay'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RepairBay'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RepairBay'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RepairBay'
+          description: ''
+  /api/repair-bays/{id}/:
+    get:
+      operationId: repair_bays_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Ремонтный пост.
+        required: true
+      tags:
+      - repair-bays
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RepairBay'
+          description: ''
+    put:
+      operationId: repair_bays_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Ремонтный пост.
+        required: true
+      tags:
+      - repair-bays
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RepairBay'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RepairBay'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RepairBay'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RepairBay'
+          description: ''
+    patch:
+      operationId: repair_bays_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Ремонтный пост.
+        required: true
+      tags:
+      - repair-bays
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRepairBay'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRepairBay'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRepairBay'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RepairBay'
+          description: ''
+    delete:
+      operationId: repair_bays_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Ремонтный пост.
+        required: true
+      tags:
+      - repair-bays
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/services/:
+    get:
+      operationId: services_list
+      tags:
+      - services
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Service'
+          description: ''
+    post:
+      operationId: services_create
+      tags:
+      - services
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Service'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Service'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Service'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Service'
+          description: ''
+  /api/services/{id}/:
+    get:
+      operationId: services_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Услуга.
+        required: true
+      tags:
+      - services
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Service'
+          description: ''
+    put:
+      operationId: services_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Услуга.
+        required: true
+      tags:
+      - services
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Service'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Service'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Service'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Service'
+          description: ''
+    patch:
+      operationId: services_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Услуга.
+        required: true
+      tags:
+      - services
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedService'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedService'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedService'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Service'
+          description: ''
+    delete:
+      operationId: services_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Услуга.
+        required: true
+      tags:
+      - services
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/spare-parts/:
+    get:
+      operationId: spare_parts_list
+      tags:
+      - spare-parts
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SparePart'
+          description: ''
+    post:
+      operationId: spare_parts_create
+      tags:
+      - spare-parts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SparePart'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SparePart'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SparePart'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SparePart'
+          description: ''
+  /api/spare-parts/{id}/:
+    get:
+      operationId: spare_parts_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Запчасть.
+        required: true
+      tags:
+      - spare-parts
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SparePart'
+          description: ''
+    put:
+      operationId: spare_parts_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Запчасть.
+        required: true
+      tags:
+      - spare-parts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SparePart'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SparePart'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SparePart'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SparePart'
+          description: ''
+    patch:
+      operationId: spare_parts_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Запчасть.
+        required: true
+      tags:
+      - spare-parts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSparePart'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSparePart'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSparePart'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SparePart'
+          description: ''
+    delete:
+      operationId: spare_parts_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Запчасть.
+        required: true
+      tags:
+      - spare-parts
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/stock-movements/:
+    get:
+      operationId: stock_movements_list
+      tags:
+      - stock-movements
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StockMovement'
+          description: ''
+    post:
+      operationId: stock_movements_create
+      tags:
+      - stock-movements
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StockMovement'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StockMovement'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StockMovement'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StockMovement'
+          description: ''
+  /api/stock-movements/{id}/:
+    get:
+      operationId: stock_movements_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Складская операция.
+        required: true
+      tags:
+      - stock-movements
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StockMovement'
+          description: ''
+  /api/vehicles/:
+    get:
+      operationId: vehicles_list
+      tags:
+      - vehicles
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Vehicle'
+          description: ''
+    post:
+      operationId: vehicles_create
+      tags:
+      - vehicles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Vehicle'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Vehicle'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Vehicle'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehicle'
+          description: ''
+  /api/vehicles/{id}/:
+    get:
+      operationId: vehicles_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Автомобиль.
+        required: true
+      tags:
+      - vehicles
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehicle'
+          description: ''
+    put:
+      operationId: vehicles_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Автомобиль.
+        required: true
+      tags:
+      - vehicles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Vehicle'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Vehicle'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Vehicle'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehicle'
+          description: ''
+    patch:
+      operationId: vehicles_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Автомобиль.
+        required: true
+      tags:
+      - vehicles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedVehicle'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedVehicle'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedVehicle'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehicle'
+          description: ''
+    delete:
+      operationId: vehicles_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Автомобиль.
+        required: true
+      tags:
+      - vehicles
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/work-order-parts/:
+    get:
+      operationId: work_order_parts_list
+      tags:
+      - work-order-parts
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkOrderPart'
+          description: ''
+    post:
+      operationId: work_order_parts_create
+      tags:
+      - work-order-parts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkOrderPart'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WorkOrderPart'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WorkOrderPart'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkOrderPart'
+          description: ''
+  /api/work-order-parts/{id}/:
+    get:
+      operationId: work_order_parts_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Запчасть в заказе.
+        required: true
+      tags:
+      - work-order-parts
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkOrderPart'
+          description: ''
+    put:
+      operationId: work_order_parts_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Запчасть в заказе.
+        required: true
+      tags:
+      - work-order-parts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkOrderPart'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WorkOrderPart'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WorkOrderPart'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkOrderPart'
+          description: ''
+    patch:
+      operationId: work_order_parts_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Запчасть в заказе.
+        required: true
+      tags:
+      - work-order-parts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedWorkOrderPart'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedWorkOrderPart'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedWorkOrderPart'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkOrderPart'
+          description: ''
+    delete:
+      operationId: work_order_parts_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Запчасть в заказе.
+        required: true
+      tags:
+      - work-order-parts
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/work-order-services/:
+    get:
+      operationId: work_order_services_list
+      tags:
+      - work-order-services
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkOrderService'
+          description: ''
+    post:
+      operationId: work_order_services_create
+      tags:
+      - work-order-services
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkOrderService'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WorkOrderService'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WorkOrderService'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkOrderService'
+          description: ''
+  /api/work-order-services/{id}/:
+    get:
+      operationId: work_order_services_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Работа в заказе.
+        required: true
+      tags:
+      - work-order-services
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkOrderService'
+          description: ''
+    put:
+      operationId: work_order_services_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Работа в заказе.
+        required: true
+      tags:
+      - work-order-services
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkOrderService'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WorkOrderService'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WorkOrderService'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkOrderService'
+          description: ''
+    patch:
+      operationId: work_order_services_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Работа в заказе.
+        required: true
+      tags:
+      - work-order-services
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedWorkOrderService'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedWorkOrderService'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedWorkOrderService'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkOrderService'
+          description: ''
+    delete:
+      operationId: work_order_services_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Работа в заказе.
+        required: true
+      tags:
+      - work-order-services
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/work-orders/:
+    get:
+      operationId: work_orders_list
+      tags:
+      - work-orders
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkOrder'
+          description: ''
+    post:
+      operationId: work_orders_create
+      tags:
+      - work-orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkOrder'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WorkOrder'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WorkOrder'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkOrder'
+          description: ''
+  /api/work-orders/{id}/:
+    get:
+      operationId: work_orders_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Заказ-наряд.
+        required: true
+      tags:
+      - work-orders
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkOrder'
+          description: ''
+    put:
+      operationId: work_orders_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Заказ-наряд.
+        required: true
+      tags:
+      - work-orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkOrder'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WorkOrder'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WorkOrder'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkOrder'
+          description: ''
+    patch:
+      operationId: work_orders_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Заказ-наряд.
+        required: true
+      tags:
+      - work-orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedWorkOrder'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedWorkOrder'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedWorkOrder'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkOrder'
+          description: ''
+    delete:
+      operationId: work_orders_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Заказ-наряд.
+        required: true
+      tags:
+      - work-orders
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+components:
+  schemas:
+    Client:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        full_name:
+          type: string
+          title: ФИО клиента
+          maxLength: 200
+        phone:
+          type: string
+          title: Телефон
+          maxLength: 30
+        email:
+          title: Электронная почта
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        address:
+          type: string
+          title: Адрес
+          maxLength: 255
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата регистрации
+      required:
+      - created_at
+      - full_name
+      - id
+      - phone
+    Device:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 50
+        quantity:
+          type: string
+          maxLength: 50
+        location:
+          type: string
+          maxLength: 50
+      required:
+      - location
+      - name
+      - quantity
+    Employee:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        full_name:
+          type: string
+          title: ФИО сотрудника
+          maxLength: 200
+        phone:
+          type: string
+          title: Телефон
+          maxLength: 30
+        position:
+          allOf:
+          - $ref: '#/components/schemas/PositionEnum'
+          title: Должность
+        is_active:
+          type: boolean
+          title: Работает
+        user:
+          type: integer
+          nullable: true
+          title: Учётная запись
+      required:
+      - full_name
+      - id
+      - position
+    MethodEnum:
+      enum:
+      - cash
+      - card
+      - bank_transfer
+      type: string
+      description: |-
+        * `cash` - Наличные
+        * `card` - Банковская карта
+        * `bank_transfer` - Безналичный перевод
+    MovementTypeEnum:
+      enum:
+      - receipt
+      - reservation
+      - release
+      - issue
+      - write_off
+      type: string
+      description: |-
+        * `receipt` - Поступление
+        * `reservation` - Резервирование
+        * `release` - Снятие резерва
+        * `issue` - Выдача в ремонт
+        * `write_off` - Списание
+    PatchedClient:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        full_name:
+          type: string
+          title: ФИО клиента
+          maxLength: 200
+        phone:
+          type: string
+          title: Телефон
+          maxLength: 30
+        email:
+          title: Электронная почта
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        address:
+          type: string
+          title: Адрес
+          maxLength: 255
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата регистрации
+    PatchedDevice:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 50
+        quantity:
+          type: string
+          maxLength: 50
+        location:
+          type: string
+          maxLength: 50
+    PatchedEmployee:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        full_name:
+          type: string
+          title: ФИО сотрудника
+          maxLength: 200
+        phone:
+          type: string
+          title: Телефон
+          maxLength: 30
+        position:
+          allOf:
+          - $ref: '#/components/schemas/PositionEnum'
+          title: Должность
+        is_active:
+          type: boolean
+          title: Работает
+        user:
+          type: integer
+          nullable: true
+          title: Учётная запись
+    PatchedPayment:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          title: Сумма оплаты
+        method:
+          allOf:
+          - $ref: '#/components/schemas/MethodEnum'
+          title: Способ оплаты
+        status:
+          allOf:
+          - $ref: '#/components/schemas/PaymentStatusEnum'
+          title: Статус оплаты
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата создания
+        paid_at:
+          type: string
+          format: date-time
+          nullable: true
+          title: Дата оплаты
+        transaction_reference:
+          type: string
+          title: Номер транзакции
+          maxLength: 100
+        comment:
+          type: string
+          title: Комментарий
+        work_order:
+          type: integer
+          title: Заказ-наряд
+    PatchedPurchaseRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        number:
+          type: string
+          title: Номер заявки
+          maxLength: 30
+        supplier_name:
+          type: string
+          title: Поставщик
+          maxLength: 200
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата создания
+        expected_delivery:
+          type: string
+          format: date
+          nullable: true
+          title: Ожидаемая дата поставки
+        status:
+          allOf:
+          - $ref: '#/components/schemas/PurchaseRequestStatusEnum'
+          title: Статус
+        comment:
+          type: string
+          title: Комментарий
+        created_by:
+          type: integer
+          nullable: true
+          title: Ответственный сотрудник
+    PatchedPurchaseRequestItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        line_total:
+          type: number
+          format: double
+          readOnly: true
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          title: Количество
+        received_quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          title: Полученное количество
+        unit_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          title: Закупочная цена
+        purchase_request:
+          type: integer
+          title: Заявка на закупку
+        spare_part:
+          type: integer
+          title: Запчасть
+    PatchedRepairBay:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        number:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          title: Номер поста
+        description:
+          type: string
+          title: Описание
+          maxLength: 255
+        is_active:
+          type: boolean
+          title: Действует
+    PatchedService:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        calculated_cost:
+          type: number
+          format: double
+          readOnly: true
+        name:
+          type: string
+          title: Название услуги
+          maxLength: 150
+        description:
+          type: string
+          title: Описание
+        norm_hours:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          title: Норма времени (часы)
+        hourly_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          title: Стоимость нормо-часа
+        is_active:
+          type: boolean
+          title: Активна
+    PatchedSparePart:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        available_quantity:
+          type: number
+          format: double
+          readOnly: true
+        article:
+          type: string
+          title: Артикул
+          maxLength: 50
+        name:
+          type: string
+          title: Название запчасти
+          maxLength: 200
+        description:
+          type: string
+          title: Описание
+        unit:
+          allOf:
+          - $ref: '#/components/schemas/UnitEnum'
+          title: Единица измерения
+        purchase_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          title: Закупочная цена
+        selling_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          title: Цена продажи
+        stock_quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          title: Фактический остаток
+        reserved_quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          title: Зарезервировано
+        minimum_quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          title: Минимальный остаток
+        is_active:
+          type: boolean
+          title: Активна
+    PatchedVehicle:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        registration_number:
+          type: string
+          title: Государственный номер
+          maxLength: 15
+        vin:
+          type: string
+          maxLength: 17
+        brand:
+          type: string
+          title: Марка
+          maxLength: 80
+        model:
+          type: string
+          title: Модель
+          maxLength: 80
+        year:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+          title: Год выпуска
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата регистрации
+        client:
+          type: integer
+          title: Владелец
+    PatchedWorkOrder:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        services_total:
+          type: number
+          format: double
+          readOnly: true
+        parts_total:
+          type: number
+          format: double
+          readOnly: true
+        subtotal:
+          type: number
+          format: double
+          readOnly: true
+        discount_amount:
+          type: number
+          format: double
+          readOnly: true
+        total_cost:
+          type: number
+          format: double
+          readOnly: true
+        number:
+          type: string
+          title: Номер заказа
+          maxLength: 30
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата создания
+        planned_completion:
+          type: string
+          format: date-time
+          nullable: true
+          title: Планируемое завершение
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+          title: Фактическое завершение
+        status:
+          allOf:
+          - $ref: '#/components/schemas/WorkOrderStatusEnum'
+          title: Статус
+        discount_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          title: Скидка (%)
+        comment:
+          type: string
+          title: Комментарий
+        vehicle:
+          type: integer
+          title: Автомобиль
+        service_advisor:
+          type: integer
+          nullable: true
+          title: Мастер-приёмщик
+        mechanic:
+          type: integer
+          nullable: true
+          title: Автомеханик
+        repair_bay:
+          type: integer
+          nullable: true
+          title: Ремонтный пост
+    PatchedWorkOrderPart:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        line_total:
+          type: number
+          format: double
+          readOnly: true
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          title: Количество
+        unit_price_snapshot:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+          title: Цена на момент заказа
+        work_order:
+          type: integer
+          title: Заказ-наряд
+        spare_part:
+          type: integer
+          title: Запчасть
+    PatchedWorkOrderService:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        line_total:
+          type: number
+          format: double
+          readOnly: true
+        quantity:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          title: Количество
+        norm_hours_snapshot:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+          title: Нормо-часы на момент заказа
+        hourly_rate_snapshot:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+          title: Стоимость нормо-часа на момент заказа
+        work_order:
+          type: integer
+          title: Заказ-наряд
+        service:
+          type: integer
+          title: Услуга
+    Payment:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          title: Сумма оплаты
+        method:
+          allOf:
+          - $ref: '#/components/schemas/MethodEnum'
+          title: Способ оплаты
+        status:
+          allOf:
+          - $ref: '#/components/schemas/PaymentStatusEnum'
+          title: Статус оплаты
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата создания
+        paid_at:
+          type: string
+          format: date-time
+          nullable: true
+          title: Дата оплаты
+        transaction_reference:
+          type: string
+          title: Номер транзакции
+          maxLength: 100
+        comment:
+          type: string
+          title: Комментарий
+        work_order:
+          type: integer
+          title: Заказ-наряд
+      required:
+      - amount
+      - created_at
+      - id
+      - method
+      - work_order
+    PaymentStatusEnum:
+      enum:
+      - pending
+      - paid
+      - refunded
+      type: string
+      description: |-
+        * `pending` - Ожидает оплаты
+        * `paid` - Оплачено
+        * `refunded` - Возвращено
+    PositionEnum:
+      enum:
+      - service_advisor
+      - mechanic
+      - storekeeper
+      - accountant
+      - manager
+      type: string
+      description: |-
+        * `service_advisor` - Мастер-приёмщик
+        * `mechanic` - Автомеханик
+        * `storekeeper` - Кладовщик
+        * `accountant` - Бухгалтер
+        * `manager` - Управляющий
+    PurchaseRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        number:
+          type: string
+          title: Номер заявки
+          maxLength: 30
+        supplier_name:
+          type: string
+          title: Поставщик
+          maxLength: 200
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата создания
+        expected_delivery:
+          type: string
+          format: date
+          nullable: true
+          title: Ожидаемая дата поставки
+        status:
+          allOf:
+          - $ref: '#/components/schemas/PurchaseRequestStatusEnum'
+          title: Статус
+        comment:
+          type: string
+          title: Комментарий
+        created_by:
+          type: integer
+          nullable: true
+          title: Ответственный сотрудник
+      required:
+      - created_at
+      - id
+      - number
+      - supplier_name
+    PurchaseRequestItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        line_total:
+          type: number
+          format: double
+          readOnly: true
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          title: Количество
+        received_quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          title: Полученное количество
+        unit_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          title: Закупочная цена
+        purchase_request:
+          type: integer
+          title: Заявка на закупку
+        spare_part:
+          type: integer
+          title: Запчасть
+      required:
+      - id
+      - line_total
+      - purchase_request
+      - quantity
+      - spare_part
+      - unit_price
+    PurchaseRequestStatusEnum:
+      enum:
+      - draft
+      - sent
+      - partially_received
+      - received
+      - cancelled
+      type: string
+      description: |-
+        * `draft` - Черновик
+        * `sent` - Отправлена поставщику
+        * `partially_received` - Частично получена
+        * `received` - Получена
+        * `cancelled` - Отменена
+    RepairBay:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        number:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          title: Номер поста
+        description:
+          type: string
+          title: Описание
+          maxLength: 255
+        is_active:
+          type: boolean
+          title: Действует
+      required:
+      - id
+      - number
+    Service:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        calculated_cost:
+          type: number
+          format: double
+          readOnly: true
+        name:
+          type: string
+          title: Название услуги
+          maxLength: 150
+        description:
+          type: string
+          title: Описание
+        norm_hours:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          title: Норма времени (часы)
+        hourly_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          title: Стоимость нормо-часа
+        is_active:
+          type: boolean
+          title: Активна
+      required:
+      - calculated_cost
+      - hourly_rate
+      - id
+      - name
+      - norm_hours
+    SparePart:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        available_quantity:
+          type: number
+          format: double
+          readOnly: true
+        article:
+          type: string
+          title: Артикул
+          maxLength: 50
+        name:
+          type: string
+          title: Название запчасти
+          maxLength: 200
+        description:
+          type: string
+          title: Описание
+        unit:
+          allOf:
+          - $ref: '#/components/schemas/UnitEnum'
+          title: Единица измерения
+        purchase_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          title: Закупочная цена
+        selling_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          title: Цена продажи
+        stock_quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          title: Фактический остаток
+        reserved_quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          title: Зарезервировано
+        minimum_quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          title: Минимальный остаток
+        is_active:
+          type: boolean
+          title: Активна
+      required:
+      - article
+      - available_quantity
+      - id
+      - name
+      - purchase_price
+      - selling_price
+    StockMovement:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        movement_type:
+          allOf:
+          - $ref: '#/components/schemas/MovementTypeEnum'
+          title: Тип операции
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          title: Количество
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата операции
+        comment:
+          type: string
+          title: Комментарий
+        spare_part:
+          type: integer
+          title: Запчасть
+        work_order:
+          type: integer
+          nullable: true
+          title: Заказ-наряд
+      required:
+      - created_at
+      - id
+      - movement_type
+      - quantity
+      - spare_part
+    UnitEnum:
+      enum:
+      - piece
+      - liter
+      - kg
+      - set
+      type: string
+      description: |-
+        * `piece` - Штука
+        * `liter` - Литр
+        * `kg` - Килограмм
+        * `set` - Комплект
+    Vehicle:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        registration_number:
+          type: string
+          title: Государственный номер
+          maxLength: 15
+        vin:
+          type: string
+          maxLength: 17
+        brand:
+          type: string
+          title: Марка
+          maxLength: 80
+        model:
+          type: string
+          title: Модель
+          maxLength: 80
+        year:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+          title: Год выпуска
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата регистрации
+        client:
+          type: integer
+          title: Владелец
+      required:
+      - brand
+      - client
+      - created_at
+      - id
+      - model
+      - registration_number
+      - vin
+    WorkOrder:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        services_total:
+          type: number
+          format: double
+          readOnly: true
+        parts_total:
+          type: number
+          format: double
+          readOnly: true
+        subtotal:
+          type: number
+          format: double
+          readOnly: true
+        discount_amount:
+          type: number
+          format: double
+          readOnly: true
+        total_cost:
+          type: number
+          format: double
+          readOnly: true
+        number:
+          type: string
+          title: Номер заказа
+          maxLength: 30
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Дата создания
+        planned_completion:
+          type: string
+          format: date-time
+          nullable: true
+          title: Планируемое завершение
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+          title: Фактическое завершение
+        status:
+          allOf:
+          - $ref: '#/components/schemas/WorkOrderStatusEnum'
+          title: Статус
+        discount_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          title: Скидка (%)
+        comment:
+          type: string
+          title: Комментарий
+        vehicle:
+          type: integer
+          title: Автомобиль
+        service_advisor:
+          type: integer
+          nullable: true
+          title: Мастер-приёмщик
+        mechanic:
+          type: integer
+          nullable: true
+          title: Автомеханик
+        repair_bay:
+          type: integer
+          nullable: true
+          title: Ремонтный пост
+      required:
+      - created_at
+      - discount_amount
+      - id
+      - number
+      - parts_total
+      - services_total
+      - subtotal
+      - total_cost
+      - vehicle
+    WorkOrderPart:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        line_total:
+          type: number
+          format: double
+          readOnly: true
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          title: Количество
+        unit_price_snapshot:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+          title: Цена на момент заказа
+        work_order:
+          type: integer
+          title: Заказ-наряд
+        spare_part:
+          type: integer
+          title: Запчасть
+      required:
+      - id
+      - line_total
+      - quantity
+      - spare_part
+      - unit_price_snapshot
+      - work_order
+    WorkOrderService:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        line_total:
+          type: number
+          format: double
+          readOnly: true
+        quantity:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          title: Количество
+        norm_hours_snapshot:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+          title: Нормо-часы на момент заказа
+        hourly_rate_snapshot:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+          title: Стоимость нормо-часа на момент заказа
+        work_order:
+          type: integer
+          title: Заказ-наряд
+        service:
+          type: integer
+          title: Услуга
+      required:
+      - hourly_rate_snapshot
+      - id
+      - line_total
+      - norm_hours_snapshot
+      - service
+      - work_order
+    WorkOrderStatusEnum:
+      enum:
+      - new
+      - diagnostics
+      - in_progress
+      - waiting_parts
+      - completed
+      - cancelled
+      type: string
+      description: |-
+        * `new` - Новый
+        * `diagnostics` - Диагностика
+        * `in_progress` - В работе
+        * `waiting_parts` - Ожидает запчасти
+        * `completed` - Завершён
+        * `cancelled` - Отменён
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
