@@ -48,12 +48,7 @@ class ServiceSerializer(serializers.ModelSerializer):
         model = Service
         fields = "__all__"
         read_only_fields = ["id"]
-class WorkOrderSerializer(serializers.ModelSerializer):
 
-    class Meta:
-        model = WorkOrder
-        fields = "__all__"
-        read_only_fields = ["id", "created_at"]
 class WorkOrderServiceSerializer(serializers.ModelSerializer):
 
     line_total = serializers.ReadOnlyField()
